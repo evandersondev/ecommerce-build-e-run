@@ -3,12 +3,16 @@ package com.evandersondev.ecommerce.entities;
 import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tb_order_item")
 public class OrderItemEntity {
+
+    @EmbeddedId
+    private OrderItemId id;
 
     @Column(name = "sale_price")
     private BigDecimal salePrice;
@@ -33,6 +37,14 @@ public class OrderItemEntity {
 
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
+    }
+
+    public OrderItemId getId() {
+        return id;
+    }
+
+    public void setId(OrderItemId id) {
+        this.id = id;
     }
 
 }
