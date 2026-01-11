@@ -28,10 +28,9 @@ public class UserService {
         billingAddress.setNumber(dto.number());
         billingAddress.setComplement(dto.complement());
 
-        var savedBillingAddress = this.billingAddressRepository.save(billingAddress);
         var user = new UserEntity();
         user.setName(dto.fullName());
-        user.setBillingAddress(savedBillingAddress);
+        user.setBillingAddress(billingAddress);
 
         return this.userRepository.save(user);
     }
@@ -45,8 +44,6 @@ public class UserService {
 
         if (user.isPresent()) {
             this.userRepository.deleteById(userId);
-            this.billingAddressRepository.deleteById(user.get().getBillingAddress().getBillingAddressId());
-            return true;
         }
 
         return user.isPresent();
