@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -20,6 +22,10 @@ public class UserEntity {
 
     @Column(name = "full_name")
     private String name;
+
+    @OneToOne
+    @JoinColumn(name = "billing_address_id")
+    private BillingAddressEntity billingAddress;
 
     public UserEntity() {
     }
@@ -38,6 +44,14 @@ public class UserEntity {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public BillingAddressEntity getBillingAddress() {
+        return billingAddress;
+    }
+
+    public void setBillingAddress(BillingAddressEntity billingAddress) {
+        this.billingAddress = billingAddress;
     }
 
 }
