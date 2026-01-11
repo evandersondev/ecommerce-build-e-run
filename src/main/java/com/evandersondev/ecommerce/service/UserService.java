@@ -1,5 +1,8 @@
 package com.evandersondev.ecommerce.service;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
 import com.evandersondev.ecommerce.controller.dto.CreateUserDto;
@@ -31,6 +34,22 @@ public class UserService {
         user.setBillingAddress(savedBillingAddress);
 
         return this.userRepository.save(user);
+    }
+
+    public Optional<UserEntity> findById(UUID userId) {
+        return this.userRepository.findById(userId);
+    }
+
+    public boolean deleteById(UUID userId) {
+        var user = this.userRepository.findById(userId);
+
+        if (user.isPresent()) {
+            this.userRepository.deleteById(userId);
+            this.billingAddressRepository.deleteById(user.get().getBillingAddress().getBillingAddressId());
+            return true;
+        }
+
+        return user.isPresent();
     }
 
 }

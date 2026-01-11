@@ -9,3 +9,13 @@ Content-Type: application/json
     "number": "555-1234",
     "complement": "Apt 101"
 }
+ 
+
+### Find User by ID
+
+GET http://localhost:8080/users/dbe26565-d2f2-4056-8d87-bdf1464f5877
+
+
+### Delete User by ID
+
+DELETE http://localhost:8080/users/dbe26565-d2f2-4056-8d87-bdf1464f5877

@@ -5,7 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -26,8 +25,8 @@ public class BillingAddressEntity {
     @Column(name = "complement")
     private String complement;
 
-    @OneToOne(mappedBy = "billingAddress")
-    private UserEntity user;
+    // @OneToOne(mappedBy = "billingAddress")
+    // private UserEntity user;
 
     public BillingAddressEntity() {
     }
@@ -64,12 +63,12 @@ public class BillingAddressEntity {
         this.complement = complement;
     }
 
-    public UserEntity getUser() {
-        return user;
-    }
+    // public UserEntity getUser() {
+    // return user;
+    // }
 
-    public void setUser(UserEntity user) {
-        this.user = user;
-    }
+    // public void setUser(UserEntity user) {
+    // this.user = user;
+    // }
 
 }
