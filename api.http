@@ -30,11 +30,15 @@ Content-Type: application/json
     "items": [
         {
             "productId": 1,
-            "quantity": 1
+            "quantity": 2
         },
         {
             "productId": 2,
             "quantity": 1
+        },
+        {
+            "productId": 3,
+            "quantity": 3
         }
     ]
 }
@@ -42,3 +46,7 @@ Content-Type: application/json
 ### List Orders
 
 GET http://localhost:8080/orders
+
+### Get Order by ID
+
+GET http://localhost:8080/orders/2
