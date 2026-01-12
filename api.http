@@ -19,3 +19,22 @@ GET http://localhost:8080/users/32d9d864-51ba-49f1-b915-3acf5927dbf2
 ### Delete User by ID
 
 DELETE http://localhost:8080/users/32d9d864-51ba-49f1-b915-3acf5927dbf2
+
+### Create Order
+
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+    "userId": "a8e1ac08-2967-47e7-9cc5-ea15f8887180",
+    "items": [
+        {
+            "productId": 1,
+            "quantity": 1
+        },
+        {
+            "productId": 2,
+            "quantity": 1
+        }
+    ]
+}
