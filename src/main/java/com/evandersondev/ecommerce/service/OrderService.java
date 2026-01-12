@@ -4,10 +4,13 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.evandersondev.ecommerce.controller.dto.CreateOrderDto;
 import com.evandersondev.ecommerce.controller.dto.OrderItemDto;
+import com.evandersondev.ecommerce.controller.dto.OrderSummaryDto;
 import com.evandersondev.ecommerce.entities.OrderEntity;
 import com.evandersondev.ecommerce.entities.OrderItemEntity;
 import com.evandersondev.ecommerce.entities.OrderItemId;
@@ -85,6 +88,17 @@ public class OrderService {
                 .map(i -> i.getSalePrice().multiply(BigDecimal.valueOf(i.getQuantity())))
                 .reduce(BigDecimal::add)
                 .orElse(BigDecimal.ZERO);
+    }
+
+    public Page<OrderSummaryDto> findAll(Integer page, Integer pageSize) {
+        return this.orderRepository.findAll(PageRequest.of(page, pageSize))
+                .map(entity -> {
+                    return new OrderSummaryDto(
+                            entity.getOrderId(),
+                            entity.getOrderDate(),
+                            entity.getUser().getUserId(),
+                            entity.getTotal());
+                });
     }
 
 }
